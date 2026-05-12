@@ -1,0 +1,284 @@
+   :root {
+       --pink-light: #fff0f3;
+       --pink-medium: #ffb3c1;
+       --pink-strong: #ff758f;
+       --pink-dark: #c9184a;
+   }
+
+   * {
+       box-sizing: border-box;
+       margin: 0;
+       padding: 0;
+   }
+
+   body {
+       background-color: var(--pink-light);
+       font-family: "Quicksand", sans-serif;
+       overflow: hidden;
+       height: 100vh;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+       background-size: cover;
+       background-position: center;
+   }
+
+   /* --- 1. LOGIN SECTION --- */
+   #login-screen {
+       position: fixed;
+       inset: 0;
+       background: var(--pink-light);
+       z-index: 3000;
+       display: flex;
+       justify-content: center;
+       align-items: center;
+   }
+
+   .login-card {
+       background: white;
+       padding: 40px;
+       border-radius: 30px;
+       box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+       text-align: center;
+       width: 320px;
+       border: 4px solid var(--pink-medium);
+   }
+
+   .login-card h2 {
+       font-family: "Fredoka One", cursive;
+       color: var(--pink-dark);
+       margin-bottom: 20px;
+   }
+
+   .login-card input {
+       width: 100%;
+       padding: 12px;
+       margin-bottom: 15px;
+       border: 2px solid var(--pink-light);
+       border-radius: 10px;
+       outline: none;
+       text-align: center;
+   }
+
+   .login-card button {
+       background: var(--pink-strong);
+       color: white;
+       border: none;
+       padding: 10px 30px;
+       border-radius: 20px;
+       cursor: pointer;
+       font-weight: bold;
+   }
+
+   /* --- 2. LIGHT OVERLAY (IGNITE) --- */
+   #light-overlay {
+       position: fixed;
+       inset: 0;
+       background-color: #121212;
+       display: none;
+       /* muncul setelah login */
+       flex-direction: column;
+       justify-content: center;
+       align-items: center;
+       z-index: 2000;
+       transition: opacity 1.2s ease;
+   }
+
+   .bulb-btn {
+       background: none;
+       border: none;
+       color: #333;
+       font-size: 100px;
+       cursor: pointer;
+       transition: 0.3s;
+   }
+
+   .bulb-btn:hover {
+       color: #ffda08;
+       transform: scale(1.1);
+   }
+
+   /* --- 3. MAIN CONTENT --- */
+   #main-container {
+       width: 100%;
+       height: 100%;
+       display: none;
+       opacity: 0;
+       flex-direction: column;
+       justify-content: center;
+       align-items: center;
+       transition: opacity 1s ease;
+   }
+
+   .card {
+       background: rgba(255, 255, 255, 0.85);
+       backdrop-filter: blur(10px);
+       width: 90%;
+       max-width: 450px;
+       min-height: 520px;
+       border-radius: 40px;
+       box-shadow: 0 20px 50px rgba(255, 77, 109, 0.2);
+       border: 6px solid white;
+       padding: 30px;
+       text-align: center;
+       position: relative;
+       z-index: 10;
+   }
+
+   .slide-content {
+       display: none;
+       animation: zoomIn 0.5s ease;
+       flex-direction: column;
+       align-items: center;
+       justify-content: center;
+       height: 100%;
+   }
+
+   .slide-content.active {
+       display: flex;
+   }
+
+   @keyframes zoomIn {
+       from {
+           transform: scale(0.8);
+           opacity: 0;
+       }
+
+       to {
+           transform: scale(1);
+           opacity: 1;
+       }
+   }
+
+   /* Mengatur semua paragraf agar berada di titik yang sama */
+   .five p {
+       /* Default sembunyi */
+       font-size: 20px;
+       font-family: "Fredoka One", cursive;
+       color: #444;
+   }
+
+   /* Styling khusus untuk bagian yang ditebalkan */
+   .five strong {
+       color: #ff4d6d;
+       background-color: #ffffff;
+   }
+
+   .slide-img {
+       width: 100%;
+       height: 220px;
+       border-radius: 20px;
+       object-fit: cover;
+       margin-bottom: 15px;
+       border: 3px solid var(--pink-medium);
+   }
+
+   .h1-title {
+       font-family: "Fredoka One", cursive;
+       color: var(--pink-dark);
+       font-size: 28px;
+       margin-bottom: 10px;
+   }
+
+   .p-msg {
+       font-family: "Satisfy", cursive;
+       font-size: 20px;
+       color: #444;
+   }
+
+   /* BALON ANIMASI */
+   .balloon {
+       position: absolute;
+       bottom: -150px;
+       width: 60px;
+       height: 80px;
+       border-radius: 50%;
+       opacity: 0.8;
+       z-index: 1;
+       animation: floatUp 10s linear infinite;
+   }
+
+   .balloon::before {
+       content: "";
+       position: absolute;
+       bottom: -10px;
+       left: 50%;
+       transform: translateX(-50%);
+       border-left: 5px solid transparent;
+       border-right: 5px solid transparent;
+       border-bottom: 10px solid inherit;
+   }
+
+   @keyframes floatUp {
+       0% {
+           transform: translateY(0) rotate(0deg);
+           opacity: 0;
+       }
+
+       10% {
+           opacity: 1;
+       }
+
+       90% {
+           opacity: 1;
+       }
+
+       100% {
+           transform: translateY(-120vh) rotate(20deg);
+           opacity: 0;
+       }
+   }
+
+   /* CONTROLS */
+   .nav-btns {
+       display: flex;
+       justify-content: space-between;
+       margin-top: 20px;
+       width: 100%;
+   }
+
+   .btn {
+       background: var(--pink-strong);
+       color: white;
+       border: none;
+       padding: 10px 20px;
+       border-radius: 15px;
+       font-family: "Fredoka One", cursive;
+       cursor: pointer;
+   }
+
+   .btn:disabled {
+       background: #ccc;
+   }
+
+   /* CHOICE BTNS */
+   .choices {
+       display: flex;
+       gap: 10px;
+       margin-top: 15px;
+       justify-content: center;
+       position: relative;
+   }
+
+   #no-btn {
+       position: relative;
+       transition: 0.2s;
+   }
+
+   .cat {
+       position: fixed;
+       bottom: 10px;
+       left: -100px;
+       font-size: 50px;
+       animation: walk 15s linear infinite;
+   }
+
+   @keyframes walk {
+       0% {
+           left: -100px;
+       }
+
+       100% {
+           left: 110%;
+       }
+   }

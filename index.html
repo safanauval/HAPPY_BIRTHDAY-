@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HAPPY BIRTHDAY SAYANGGG!!!</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand:wght@400;600&family=Satisfy&family=Fredoka+One&display=swap"
+      rel="stylesheet" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- 1. Login Screen -->
+    <div id="login-screen">
+      <div class="login-card">
+        <h2>Who Are You? 🥰</h2>
+        <input type="text" id="pass-input" placeholder="Enter Password..." />
+        <button onclick="checkPass()">Open the Gift</button>
+        <p
+          id="error-msg"
+          style="color: red; font-size: 12px; margin-top: 10px; display: none">
+          <span style="display: inline-block">
+            password hint: it's beatiful person in my life (ripa cantik)</span
+          >
+          Password is wrong, please try again beybeyy.
+        </p>
+      </div>
+    </div>
+
+    <!-- 2. Dark Overlay -->
+    <div id="light-overlay">
+      <button class="bulb-btn" onclick="ignite()">
+        <i class="fa-solid fa-lightbulb"></i>
+      </button>
+      <p
+        style="
+          color: white;
+          font-family: &quot;Pacifico&quot;;
+          margin-top: 20px;
+        ">
+        Klik untuk Menyalakan Dunia
+      </p>
+    </div>
+
+    <!-- 3. Main Content -->
+    <div id="main-container">
+      <div class="card">
+        <div class="slide-content active" id="s0">
+          <h1 class="h1-title">Happy Birthday! 🎂</h1>
+          <p class="p-msg">
+            "I hope you have a great day today, and the year ahead is full of
+            many blessings. May all your wishes come true!."
+          </p>
+        </div>
+        <div class="slide-content" id="s1">
+          <h1 class="h1-title">My Honey Bunny Love</h1>
+          <div class="five">
+            <p class="idea-1">That's what I was going to do.</p>
+            <p class="idea-2">
+              But then I stopped. I thought, <br />
+              "Why not make something special for her?"
+            </p>
+            <p class="idea-3">
+              I realised, I wanted to do something different. <br />
+              <strong
+                >Something that would make you smile and feel special.</strong
+              >
+            </p>
+            <p class="idea-4">Because,</p>
+            <p class="idea-5">
+              You are special to me.
+              <span>😊</span>
+            </p>
+          </div>
+        </div>
+        <div class="slide-content" id="s2">
+          <h1 class="h1-title">I Love You! ❤️</h1>
+          <img src="images/ripacantik.jpeg" class="slide-img" />
+        </div>
+        <div class="slide-content" id="s3">
+          <h1 class="h1-title">Question...</h1>
+          <p class="p-msg">
+            Are you ready to have a wonderful day and an amazing year ahead with
+            me? 😘
+          </p>
+          <div class="choices">
+            <button
+              class="btn"
+              onclick="alert('I LOVEE UUU MY CIPAA ANAKK KICIKKK ❤️✨')">
+              MAU BANGET!
+            </button>
+            <button
+              class="btn"
+              id="no-btn"
+              onmouseover="moveNo()"
+              style="background: #999">
+              Nggak
+            </button>
+          </div>
+        </div>
+
+        <div class="nav-btns">
+          <button class="btn" id="pBtn" onclick="move(-1)" disabled>
+            Back
+          </button>
+          <button class="btn" id="nBtn" onclick="move(1)">Next</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cat">🐱</div>
+    <div id="balloon-container"></div>
+
+    <audio id="bgm" loop>
+      <source src="music/kucingsinghbd.mp3" type="audio/mpeg" />
+    </audio>
+    <script src="script.js"></script>
+  </body>
+</html>
